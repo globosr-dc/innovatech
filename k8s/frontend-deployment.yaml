@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: innovatech-frontend:latest
+        image: tienda-frontend:latest
         ports:
         - containerPort: 80
         resources:

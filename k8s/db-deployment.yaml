@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
       - name: mysql
-        # Nota: Aquí después GitHub Actions meterá la URL de tu repositorio ECR de AWS
-        image: mysql:8.0 
+        # Nota: Modificacion hacia AWS
+        image: tienda-db:latest 
         ports:
         - containerPort: 3306
         env:

@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
       - name: backend
-        # Nota: Aquí después GitHub Actions meterá la URL de tu ECR de AWS
-        image: innovatech-backend:latest 
+        # Nota: Modificacion hacia AWS
+        image: tienda-backend:latest 
         ports:
         - containerPort: 3000
         env:
