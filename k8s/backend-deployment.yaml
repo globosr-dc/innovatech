@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: innovatech-backend
+  labels:
+    app: innovatech-backend
+spec:
+  replicas: 1  # Aquí es donde Kubernetes controla cuántas copias de tu back corren
+  selector:
+    matchLabels:
+      app: innovatech-backend
+  template:
+    metadata:
+      labels:
+        app: innovatech-backend
+    spec:
+      containers:
+      - name: backend
+        # Nota: Aquí después GitHub Actions meterá la URL de tu ECR de AWS
+        image: innovatech-backend:latest 
+        ports:
+        - containerPort: 3000
+        env:
+        - name: PORT
+          value: "3000"
+        - name: DB_HOST
+          value: "db-service"  # ¡Magia! Coincide exactamente con el nombre del servicio de la DB
+        - name: DB_USER
+          value: "root"
+        - name: DB_PASSWORD
+          value: "rootpassword"
+        - name: DB_NAME
+          value: "innovatech_db"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+spec:
+  selector:
+    app: innovatech-backend
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP  # Sigue siendo privado, solo el Frontend hablará con él

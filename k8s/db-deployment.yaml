@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: innovatech-db
+  labels:
+    app: innovatech-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: innovatech-db
+  template:
+    metadata:
+      labels:
+        app: innovatech-db
+    spec:
+      containers:
+      - name: mysql
+        # Nota: Aquí después GitHub Actions meterá la URL de tu repositorio ECR de AWS
+        image: mysql:8.0 
+        ports:
+        - containerPort: 3306
+        env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: "rootpassword"
+        - name: MYSQL_DATABASE
+          value: "innovatech_db"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db-service
+spec:
+  selector:
+    app: innovatech-db
+  ports:
+    - protocol: TCP
+      port: 3306
+      targetPort: 3306
+  type: ClusterIP  # Esto la hace privada, solo visible para tu Backend dentro del clúster

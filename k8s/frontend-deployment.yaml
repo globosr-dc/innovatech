@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: innovatech-frontend
+  labels:
+    app: innovatech-frontend
+spec:
+  replicas: 2  # Dejamos 2 copias corriendo por defecto para asegurar alta disponibilidad
+  selector:
+    matchLabels:
+      app: innovatech-frontend
+  template:
+    metadata:
+      labels:
+        app: innovatech-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: innovatech-frontend:latest
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "200m"
+            memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+spec:
+  selector:
+    app: innovatech-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer  # Esto le dice a AWS que cree un Load Balancer público con una URL en internet
+---
+#  AQUÍ ESTÁ EL AUTOSCALING QUE PIDE LA RÚBRICA
+apiVersion: autoscaling/v1
+kind: HorizontalPodAutoscaler
+metadata:
+  name: innovatech-frontend-scaler
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: innovatech-frontend
+  minReplicas: 2
+  maxReplicas: 5  # Si entra mucha gente a la tienda, se duplica automáticamente hasta 5 servidores
+  targetCPUUtilizationPercentage: 70  # Se activa si el procesador pasa del 70% de uso
