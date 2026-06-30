@@ -17,7 +17,7 @@ spec:
       containers:
       - name: backend
         # Nota: Modificacion hacia AWS
-        image: tienda-backend:latest 
+        image: 940272001393.dkr.ecr.us-east-1.amazonaws.com/tienda-backend:latest
         ports:
         - containerPort: 3000
         env:

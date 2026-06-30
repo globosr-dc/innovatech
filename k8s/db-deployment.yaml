@@ -17,7 +17,7 @@ spec:
       containers:
       - name: mysql
         # Nota: Modificacion hacia AWS
-        image: tienda-db:latest 
+        image: 940272001393.dkr.ecr.us-east-1.amazonaws.com/tienda-db:latest 
         ports:
         - containerPort: 3306
         env:
